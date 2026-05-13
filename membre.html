@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstiTrack - Membres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="Style/membre.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><h1>Institution Portal</h1><p>Administrative Access</p></div>
+    <nav class="nav">
+      <a href="index.html"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a>
+      <a href="calendar.html"><i class="fa-solid fa-calendar-days"></i>Attendance Calendar</a>
+      <a class="active" href="membre.html"><i class="fa-solid fa-users"></i>Member Management</a>
+      <a href="stats.html"><i class="fa-solid fa-chart-column"></i>Reports & Stats</a>
+    </nav>
+    <div class="side-bottom"><a href="#"><i class="fa-solid fa-gear"></i>Settings</a><a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></div>
+  </aside>
+  <main class="app">
+    <header class="topbar">
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Rechercher un membre..."></label>
+      <div class="top-icons"><i class="fa-regular fa-bell"></i><i class="fa-regular fa-circle-question"></i><div><b>Admin User</b><small>Administrator</small></div><img src="Images/Professional photo done by AI.jpg" alt="Admin"></div>
+    </header>
+    <section class="content">
+      <div class="page-head"><div><h2>Gestion des Membres</h2><p>Visualisez et gérez l'ensemble des membres de votre institution.</p></div><button><i class="fa-solid fa-plus"></i> Ajouter un membre</button></div>
+      <div class="card filters"><span>Filtrer par :</span><button>Tous les Départements <i class="fa-solid fa-chevron-down"></i></button><button>Tous les Statuts <i class="fa-solid fa-chevron-down"></i></button><a href="#"><i class="fa-solid fa-filter-circle-xmark"></i> Réinitialiser</a></div>
+      <section class="card member-table">
+        <table>
+          <thead><tr><th>NOM & PRÉNOM</th><th>RÔLE</th><th>DÉPARTEMENT</th><th>ASSIDUITÉ</th><th>STATUT PRÉSENCE</th><th>ACTIONS</th></tr></thead>
+          <tbody>
+            <tr><td><span class="avatar blue">JD</span><b>Jean Dupont</b><small>jean.dupont@insti.fr</small></td><td>Administrateur<br><small>Senior</small></td><td>Administration</td><td>21 / 22</td><td><mark class="ok">• Présent</mark></td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+            <tr><td><span class="avatar purple">ML</span><b>Marie Lefebvre</b><small>marie.l@insti.fr</small></td><td>Développeur<br><small>Fullstack</small></td><td>Ingénierie</td><td>15 / 22</td><td><mark class="bad">• Absent</mark></td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+            <tr><td><span class="avatar yellow">TR</span><b>Thomas Robert</b><small>trobert@insti.fr</small></td><td>Lead Designer</td><td>Design</td><td>22 / 22</td><td><mark class="remote">• En Télétravail</mark></td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+            <tr><td><span class="avatar mint">SD</span><b>Sophie Durand</b><small>sophie.d@insti.fr</small></td><td>Responsable<br><small>Marketing</small></td><td>Marketing</td><td>12 / 22</td><td><mark class="leave">• En Congé</mark></td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+          </tbody>
+        </table>
+        <footer><p>Affichage de 1-10 sur 42 membres</p><div><button><i class="fa-solid fa-chevron-left"></i></button><button class="active-page">1</button><button>2</button><button>3</button><button><i class="fa-solid fa-chevron-right"></i></button></div></footer>
+      </section>
+      <div class="bottom-grid">
+        <article class="card stats-card"><h3>Statistiques Globales</h3><p>Total Membres <b>124</b></p><small>RATIO DE PRÉSENCE</small><h2>102 / 124</h2><div><span>PRÉSENTS <b>102</b></span><span>ABSENTS <b>12</b></span></div></article>
+        <article class="card changes"><h3>Derniers Changements</h3><p><span><i class="fa-solid fa-arrow-right-to-bracket"></i></span><b>Jean Dupont</b> a marqué son arrivée.<small>Il y a 5 minutes</small></p><p><span><i class="fa-solid fa-user-plus"></i></span><b>Nouveau membre ajouté :</b> Marc Andreoni.<small>Il y a 1 heure</small></p><p><span><i class="fa-solid fa-plane-departure"></i></span><b>Sophie Durand</b> est passée en statut 'Congé'.<small>Il y a 3 heures</small></p></article>
+      </div>
+    </section>
+  </main>
+  <script src="Script/membre.js"></script>
+</body>
+</html>

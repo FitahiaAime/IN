@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstiTrack - Statistiques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="Style/stats.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><h1>Institution Portal</h1><p>ADMINISTRATIVE ACCESS</p></div>
+    <nav class="nav"><a href="index.html"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i>Attendance Calendar</a><a href="membre.html"><i class="fa-solid fa-users"></i>Member Management</a><a class="active" href="stats.html"><i class="fa-solid fa-chart-column"></i>Reports & Stats</a></nav>
+    <div class="side-bottom"><a href="#"><i class="fa-solid fa-gear"></i>Settings</a><a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></div>
+  </aside>
+  <main class="app">
+    <header class="topbar"><strong>InstiTrack</strong><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Rechercher un rapport..."></label><div class="top-icons"><i class="fa-regular fa-bell"></i><i class="fa-regular fa-circle-question"></i><img src="Images/How to Tweeze Your Brows Like a Pro, According to, Well, a Pro.jpg" alt=""><b>Admin_Portal</b></div></header>
+    <section class="content">
+      <div class="page-head"><div><h2>Rapports et Statistiques Détaillés</h2><p>Consultez le décompte effectif des présences et exportez les données institutionnelles.</p></div><div><button class="light"><i class="fa-solid fa-filter"></i> Filtres Avancés</button><button><i class="fa-solid fa-download"></i> Exporter en PDF/CSV</button></div></div>
+      <div class="top-grid">
+        <section class="card chart-card">
+          <div class="card-title"><h3>Présence par Département</h3><p>DÉCOMPTE DES PRÉSENCES CE MOIS-CI (PRÉSENTS / TOTAL)</p><span><i></i>Présent <em></em>Total</span></div>
+          <div class="bar-chart">
+            <div><b style="height:68%"></b><i style="height:86%"></i><span>MARKETING</span></div>
+            <div><b style="height:78%"></b><i style="height:91%"></i><span>INGÉNIERIE</span></div>
+            <div><b style="height:58%"></b><i style="height:77%"></i><span>VENTES</span></div>
+            <div><b style="height:74%"></b><i style="height:88%"></i><span>RH</span></div>
+            <div><b style="height:63%"></b><i style="height:81%"></i><span>FINANCE</span></div>
+            <div><b style="height:83%"></b><i style="height:94%"></i><span>SUPPORT</span></div>
+          </div>
+        </section>
+        <aside class="card report-form">
+          <h3>Générer un Rapport Personnalisé</h3>
+          <label>Période du Rapport</label><div class="dates"><input data-date-start type="text" placeholder="jj/mm/aaaa"><input data-date-end type="text" placeholder="jj/mm/aaaa"></div>
+          <label>Type de Données</label><select><option>Toutes les métriques</option></select>
+          <label>Sélection Département</label><p><input type="checkbox" checked> Tous les départements</p><p><input type="checkbox"> Ingénierie</p><p><input type="checkbox"> Marketing</p>
+          <button><i class="fa-regular fa-file-lines"></i> Générer l'Aperçu</button>
+        </aside>
+      </div>
+      <section class="card hours">
+        <div class="table-head"><div><h3>Heures Totales par Membre</h3><p>Récapitulatif de la période sélectionnée</p></div><div>Trié par: <b>Plus d'heures</b> <button><i class="fa-solid fa-table-cells-large"></i></button><button><i class="fa-solid fa-list"></i></button></div></div>
+        <table>
+          <thead><tr><th>Membre</th><th>Département</th><th>H. Standard</th><th>H. Supplémentaires</th><th>Total Heures</th><th>Présence (Jours)</th></tr></thead>
+          <tbody>
+            <tr><td><span>JD</span>Jean Dupont</td><td>INGÉNIERIE</td><td>160h</td><td>12.5h</td><td><b>172.5h</b></td><td><mark class="ok">20 / 22</mark></td></tr>
+            <tr><td><span>ML</span>Marie Laurent</td><td>MARKETING</td><td>152h</td><td>0h</td><td><b>152h</b></td><td><mark class="warn">18 / 22</mark></td></tr>
+            <tr><td><span>PL</span>Pierre Lefebvre</td><td>RH</td><td>160h</td><td>4h</td><td><b>164h</b></td><td><mark class="ok">21 / 22</mark></td></tr>
+            <tr><td><span>SM</span>Sophie Morel</td><td>VENTES</td><td>140h</td><td>0h</td><td><b>140h</b></td><td><mark class="bad">15 / 22</mark></td></tr>
+          </tbody>
+        </table>
+        <a href="#">CHARGER PLUS DE MEMBRES</a>
+      </section>
+    </section>
+  </main>
+  <script src="Script/stats.js"></script>
+</body>
+</html>
