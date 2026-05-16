@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstiTrack - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="Style/index.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Institution Portal</h1>
+      <p>Administrative Access</p>
+    <<nav class="nav">
+  <a class="active" href="index.html"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a>
+  <a href="calendar.html"><i class="fa-solid fa-calendar-days"></i>Attendance Calendar</a>
+  <a href="membre.html"><i class="fa-solid fa-users"></i>Member Management</a>
+  <a href="check.html"><i class="fa-solid fa-clipboard-check"></i>Check Présences</a>
+  <a href="stats.html"><i class="fa-solid fa-chart-column"></i>Reports & Stats</a>
+</nav>
+    <div class="side-bottom">
+      <a href="#"><i class="fa-solid fa-gear"></i>Settings</a>
+      <a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <strong>InstiTrack</strong>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Rechercher un membre..."></label>
+      <div class="top-icons"><i class="fa-regular fa-bell"></i><i class="fa-regular fa-circle-question"></i><img src="Images/Professional photo done by AI.jpg" alt="Admin"></div>
+    </header>
+
+    <section class="content">
+      <div class="page-head">
+        <div>
+          <h2>Tableau de bord</h2>
+          <p>Vue d'ensemble de l'activité du <span data-today-long></span></p>
+        </div>
+        <button>EXPORTER RAPPORT</button>
+      </div>
+
+      <div class="metrics">
+        <article class="card metric-card">
+          <p>TAUX GLOBAL</p>
+          <div class="big-number blue">42/45 <span><i class="fa-solid fa-arrow-trend-up"></i> +1.2%</span></div>
+          <div class="progress"><i style="width:94%"></i></div>
+        </article>
+        <article class="card present-card">
+          <div>
+            <p>PRÉSENTS AUJOURD'HUI</p>
+            <div class="big-number">42<span>/45</span></div>
+          </div>
+          <div class="check"><i class="fa-solid fa-user-check"></i></div>
+          <div class="avatars">
+            <img src="Images/foto 3x4.jpg" alt="">
+            <img src="Images/How to Tweeze Your Brows Like a Pro, According to, Well, a Pro.jpg" alt="">
+            <img src="Images/bem foto 3x4.jpg" alt="">
+            <b>+39</b>
+          </div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card chart-card">
+          <div class="card-title"><h3>Tendance de présence hebdomadaire</h3><span><i></i> CETTE SEMAINE</span></div>
+          <div class="chart-lines">
+            <div class="line" style="height:45%"></div>
+            <div class="line" style="height:64%"></div>
+            <div class="line" style="height:36%"></div>
+            <div class="line" style="height:74%"></div>
+          </div>
+          <div class="days"><span>LUN</span><span>MAR</span><span>MER</span><span>JEU</span><span>VEN</span></div>
+        </section>
+        <aside class="card alerts">
+          <h3>Absences & Retards</h3>
+          <p>Dernières 24 heures</p>
+          <div class="alert"><span class="danger"><i class="fa-solid fa-user-xmark"></i></span><b>Jean-Luc Morel</b><small>08:30</small><em>Absence non justifiée</em><mark>ALERTE</mark></div>
+          <div class="alert"><span class="info"><i class="fa-regular fa-clock"></i></span><b>Sarah Benali</b><small>09:15</small><em>Retard (15 min)</em><mark>INFO</mark></div>
+          <div class="alert"><span class="danger"><i class="fa-solid fa-user-xmark"></i></span><b>Marc Dupont</b><small>HIER</small><em>Congé maladie</em><mark>PRO</mark></div>
+          <a href="#">VOIR TOUT LE JOURNAL</a>
+        </aside>
+      </div>
+
+      <section class="card table-card">
+        <div class="table-head"><h3>Statut détaillé par membre</h3><button><i class="fa-solid fa-filter"></i> Filtrer par groupe</button></div>
+        <table>
+          <thead><tr><th>MEMBRE</th><th>HEURE D'ARRIVÉE</th><th>STATUT</th><th>ASSIDUITÉ (MOIS)</th><th>ACTIONS</th></tr></thead>
+          <tbody>
+            <tr><td><span class="initial">JD</span><b>Jean Dupont</b><small>Equipe Design</small></td><td>08:55</td><td><mark class="ok">Présent</mark></td><td><div class="mini"><i style="width:88%"></i></div>44/45</td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+            <tr><td><span class="initial pale">AL</span><b>Alice Lefebvre</b><small>Marketing</small></td><td>09:02</td><td><mark class="ok">Présent</mark></td><td><div class="mini orange"><i style="width:72%"></i></div>38/45</td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+            <tr><td><span class="initial red">RB</span><b>Robert Blanc</b><small>Développement</small></td><td>--:--</td><td><mark class="bad">Absent</mark></td><td><div class="mini redbar"><i style="width:61%"></i></div>32/45</td><td><i class="fa-solid fa-ellipsis-vertical"></i></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+  <script src="Script/index.js"></script>
+</body>
+</html>

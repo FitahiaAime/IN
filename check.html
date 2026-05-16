@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstiTrack - Check Présences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="check.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Institution Portal</h1>
+      <p>Administrative Access</p>
+    </div>
+    <nav class="nav">
+      <a href="index.html"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a>
+      <a href="calendar.html"><i class="fa-solid fa-calendar-days"></i>Attendance Calendar</a>
+      <a href="membre.html"><i class="fa-solid fa-users"></i>Member Management</a>
+      <a class="active" href="check.html"><i class="fa-solid fa-clipboard-check"></i>Check Présences</a>
+      <a href="stats.html"><i class="fa-solid fa-chart-column"></i>Reports & Stats</a>
+    </nav>
+    <div class="side-bottom">
+      <a href="#"><i class="fa-solid fa-gear"></i>Settings</a>
+      <a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <strong>InstiTrack</strong>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Rechercher un membre..."></label>
+      <div class="top-icons">
+        <i class="fa-regular fa-bell"></i>
+        <i class="fa-regular fa-circle-question"></i>
+        <div><b>Admin User</b><small>Administrator</small></div>
+        <img src="Images/Professional photo done by AI.jpg" alt="Admin">
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="page-head">
+        <div>
+          <h2>Pointage des Présences</h2>
+          <p>Enregistrement des arrivées et départs du <span data-today-long></span> — <span data-current-time></span></p>
+        </div>
+        <div class="head-actions">
+          <button class="light" onclick="startScanMode()"><i class="fa-solid fa-qrcode"></i> Mode Scanner</button>
+          <button onclick="validateAll()"><i class="fa-solid fa-check-double"></i> Valider la Session</button>
+        </div>
+      </div>
+
+      <div class="metrics check-metrics">
+        <article class="card metric-card">
+          <p>POINTAGE EN COURS</p>
+          <div class="big-number blue">38<span>/45</span></div>
+          <div class="progress"><i style="width:84%"></i></div>
+          <small>Reste : 7 membres</small>
+        </article>
+        <article class="card metric-card">
+          <p>ARRIVÉES À L'HEURE</p>
+          <div class="big-number green">34</div>
+          <div class="progress green-bar"><i style="width:89%"></i></div>
+          <small>+2 vs hier</small>
+        </article>
+        <article class="card metric-card">
+          <p>RETARDS SIGNALÉS</p>
+          <div class="big-number orange">3</div>
+          <div class="progress orange-bar"><i style="width:7%"></i></div>
+          <small>Seuil : 15 min</small>
+        </article>
+        <article class="card metric-card">
+          <p>ABSENCES NON JUSTIFIÉES</p>
+          <div class="big-number red">1</div>
+          <div class="progress red-bar"><i style="width:2%"></i></div>
+          <small>Alerte à traiter</small>
+        </article>
+      </div>
+
+      <div class="check-grid">
+        <section class="card check-table-card">
+          <div class="table-head">
+            <div>
+              <h3>Liste des Pointages</h3>
+              <p>Mettez à jour le statut de chaque membre pour la session en cours</p>
+            </div>
+            <div class="bulk-actions">
+              <button onclick="markAllPresent()"><i class="fa-solid fa-user-check"></i> Tous Présents</button>
+              <button class="light" onclick="openManualEntry()"><i class="fa-solid fa-user-plus"></i> Entrée Manuelle</button>
+            </div>
+          </div>
+
+          <div class="check-filters">
+            <span>Afficher :</span>
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="pending">En Attente</button>
+            <button class="filter-btn" data-filter="present">Présents</button>
+            <button class="filter-btn" data-filter="late">Retards</button>
+            <button class="filter-btn" data-filter="absent">Absents</button>
+          </div>
+
+          <div class="check-list">
+            <!-- Membre 1 -->
+            <article class="check-row checked" data-status="present">
+              <div class="member-info">
+                <img src="Images/foto 3x4.jpg" alt="">
+                <div>
+                  <b>Jean Dupont</b>
+                  <small>Equipe Design • ID: EMP-001</small>
+                </div>
+              </div>
+              <div class="time-inputs">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" value="08:55" data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn active" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+
+            <!-- Membre 2 -->
+            <article class="check-row checked" data-status="present">
+              <div class="member-info">
+                <img src="Images/How to Tweeze Your Brows Like a Pro, According to, Well, a Pro.jpg" alt="">
+                <div>
+                  <b>Sophie Leroy</b>
+                  <small>Designer UX • ID: EMP-002</small>
+                </div>
+              </div>
+              <div class="time-inputs">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" value="09:05" data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn active" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+
+            <!-- Membre 3 -->
+            <article class="check-row checked late-row" data-status="late">
+              <div class="member-info">
+                <img src="Images/bem foto 3x4.jpg" alt="">
+                <div>
+                  <b>Marc Dupont</b>
+                  <small>Chef Projet • ID: EMP-003</small>
+                </div>
+              </div>
+              <div class="time-inputs">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" value="10:15" data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn active" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+
+            <!-- Membre 4 -->
+            <article class="check-row" data-status="pending">
+              <div class="member-info">
+                <span class="avatar-placeholder">ER</span>
+                <div>
+                  <b>Elena Russo</b>
+                  <small>Comptable • ID: EMP-004</small>
+                </div>
+              </div>
+              <div class="time-inputs">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+
+            <!-- Membre 5 -->
+            <article class="check-row checked absent-row" data-status="absent">
+              <div class="member-info">
+                <span class="avatar-placeholder red">RB</span>
+                <div>
+                  <b>Robert Blanc</b>
+                  <small>Développement • ID: EMP-005</small>
+                </div>
+              </div>
+              <div class="time-inputs disabled">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" disabled data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" disabled data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn active" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+
+            <!-- Membre 6 -->
+            <article class="check-row" data-status="pending">
+              <div class="member-info">
+                <img src="Images/Best Temple Fade Haircuts For Men, According To Barbers _ FashionBeans.jpg" alt="">
+                <div>
+                  <b>Thomas Martin</b>
+                  <small>Ingénierie • ID: EMP-006</small>
+                </div>
+              </div>
+              <div class="time-inputs">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkin>
+                </label>
+                <span class="sep">→</span>
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" placeholder="--:--" data-checkout>
+                </label>
+              </div>
+              <div class="status-toggle">
+                <button class="status-btn" data-status="present"><i class="fa-solid fa-check"></i> Présent</button>
+                <button class="status-btn" data-status="late"><i class="fa-regular fa-clock"></i> Retard</button>
+                <button class="status-btn" data-status="remote"><i class="fa-solid fa-house-laptop"></i> Télétravail</button>
+                <button class="status-btn" data-status="absent"><i class="fa-solid fa-xmark"></i> Absent</button>
+              </div>
+              <div class="row-actions">
+                <button class="icon-btn" title="Justificatif"><i class="fa-solid fa-paperclip"></i></button>
+                <button class="icon-btn" title="Note"><i class="fa-regular fa-note-sticky"></i></button>
+              </div>
+            </article>
+          </div>
+
+          <footer class="check-footer">
+            <p><i class="fa-solid fa-circle-info"></i> Les modifications sont enregistrées automatiquement. Validez la session pour figer les pointages.</p>
+            <button class="load-more"><i class="fa-solid fa-chevron-down"></i> Charger plus de membres</button>
+          </footer>
+        </section>
+
+        <aside class="check-sidebar">
+          <article class="card quick-check">
+            <h3><i class="fa-solid fa-bolt"></i> Pointage Rapide</h3>
+            <p>Saisissez l'ID employé ou scannez le badge</p>
+            <div class="quick-input">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" placeholder="EMP-XXX" id="quickId">
+              <button onclick="quickCheck()"><i class="fa-solid fa-check"></i></button>
+            </div>
+            <div class="quick-result" id="quickResult"></div>
+          </article>
+
+          <article class="card recent-activity">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Activité Récente</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <span class="dot green"></span>
+                <div>
+                  <b>Jean Dupont</b>
+                  <small>Pointage arrivée • 08:55</small>
+                </div>
+                <em>Il y a 2 min</em>
+              </div>
+              <div class="activity-item">
+                <span class="dot orange"></span>
+                <div>
+                  <b>Marc Dupont</b>
+                  <small>Pointage retard • 10:15</small>
+                </div>
+                <em>Il y a 15 min</em>
+              </div>
+              <div class="activity-item">
+                <span class="dot red"></span>
+                <div>
+                  <b>Robert Blanc</b>
+                  <small>Marqué absent</small>
+                </div>
+                <em>Il y a 32 min</em>
+              </div>
+              <div class="activity-item">
+                <span class="dot blue"></span>
+                <div>
+                  <b>Sophie Leroy</b>
+                  <small>Pointage arrivée • 09:05</small>
+                </div>
+                <em>Il y a 1h</em>
+              </div>
+            </div>
+          </article>
+
+          <article class="card session-info">
+            <h3><i class="fa-solid fa-calendar-day"></i> Session du Jour</h3>
+            <div class="info-row">
+              <span>Date</span>
+              <b data-today-short></b>
+            </div>
+            <div class="info-row">
+              <span>Heure limite</span>
+              <b>09:00</b>
+            </div>
+            <div class="info-row">
+              <span>Tolérance retard</span>
+              <b>15 minutes</b>
+            </div>
+            <div class="info-row">
+              <span>Session ouverte par</span>
+              <b>Admin User</b>
+            </div>
+            <div class="info-row">
+              <span>Statut session</span>
+              <mark class="ok">Active</mark>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="check.js"></script>
+</body>
+</html>

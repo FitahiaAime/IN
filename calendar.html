@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstiTrack - Calendrier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="Style/calendar.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><h1>InstiTrack</h1><p>Institution Portal</p></div>
+    <nav class="nav"><a href="index.html"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a><a class="active" href="calendar.html"><i class="fa-solid fa-calendar-days"></i>Attendance Calendar</a><a href="membre.html"><i class="fa-solid fa-users"></i>Member Management</a><a href="stats.html"><i class="fa-solid fa-chart-column"></i>Reports & Stats</a></nav>
+    <div class="side-bottom"><a href="#"><i class="fa-solid fa-gear"></i>Settings</a><a href="#"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></div>
+  </aside>
+  <main class="app">
+    <header class="topbar"><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Rechercher un membre ou une date..."></label><div class="top-icons"><i class="fa-regular fa-bell dot"></i><i class="fa-regular fa-circle-question"></i><div><b>Admin User</b><small>Administrator</small></div><img src="Images/Professional photo done by AI.jpg" alt=""></div></header>
+    <section class="content">
+      <div class="calendar-area">
+        <div class="cal-head"><div><h2 data-current-month></h2><p>Vue d'ensemble de l'assiduité institutionnelle</p></div><div class="tabs"><button class="active">Mois</button><button>Semaine</button></div></div>
+        <section class="calendar" data-calendar></section>
+        <div class="legend"><span class="good">Complet (140+)</span><span class="mid">Partiel (110-139)</span><span class="bad">Faible (&lt;110)</span></div>
+      </div>
+      <aside class="day-panel">
+        <h2 data-selected-day></h2><p>Aperçu détaillé de la journée</p>
+        <div class="summary"><article><small>MEMBRES PRÉSENTS</small><b data-present-total>142/156</b></article><article><small>TOTAL HEURES</small><b>1,136h</b></article></div>
+        <div class="panel-title"><h3>LISTE DES MEMBRES</h3><mark>ACTUALISÉ</mark></div>
+        <div class="people">
+          <article><img src="Images/bem foto 3x4.jpg" alt=""><div><b>Julien Moreau</b><small>Dév. Senior</small></div><strong>Présent<small>08:52 - 18:15</small></strong></article>
+          <article><img src="Images/How to Tweeze Your Brows Like a Pro, According to, Well, a Pro.jpg" alt=""><div><b>Sophie Leroy</b><small>Designer UX</small></div><strong>Présent<small>09:05 - 17:00</small></strong></article>
+          <article><img src="Images/Best Temple Fade Haircuts For Men, According To Barbers _ FashionBeans.jpg" alt=""><div><b>Marc Dupont</b><small>Chef Projet</small></div><strong class="late">Retard<small>10:15 - 18:30</small></strong></article>
+          <article><img src="Images/foto 3x4.jpg" alt=""><div><b>Elena Russo</b><small>Comptable</small></div><strong class="absent">Absent<small>Congé Maladie</small></strong></article>
+        </div>
+        <button class="export"><i class="fa-solid fa-download"></i> Exporter le Rapport Journalier</button>
+      </aside>
+    </section>
+  </main>
+  <script src="Script/calendar.js"></script>
+</body>
+</html>
